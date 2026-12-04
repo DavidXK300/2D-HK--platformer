@@ -8,6 +8,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Level1.unity
+    guid: f252ab59f9d7def4dad368e539c9bc7e
+  - enabled: 1
+    path: Assets/Scenes/Bootstrap.unity
+    guid: 548e28e9751549645a35dc4420f27142
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 7db840e5a3e0a934c98fc0283d2c8edb
+  - enabled: 1
+    path: Assets/Scenes/Cave Transition.unity
+    guid: b8b19805920cb4049a66357f199bc682
+  - enabled: 1
+    path: Assets/Scenes/GateHouse.unity
+    guid: b6a258210b465c34c9fed04ad43f3121
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings: {fileID: 11400000, guid: b4c76989660aa7b4a961987b66e8a1fc, type: 2}

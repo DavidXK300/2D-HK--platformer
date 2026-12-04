@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: 2107baa5b6a9c1b409a62e028aa068de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2482926666138166471
+    second: ArchDemonDeath001-Sheet 1_0
+  - first:
+      213: -1519450002818425512
+    second: ArchDemonDeath001-Sheet 1_1
+  - first:
+      213: -4082223192539848963
+    second: ArchDemonDeath001-Sheet 1_2
+  - first:
+      213: -2160581240753574910
+    second: ArchDemonDeath001-Sheet 1_3
+  - first:
+      213: 438591726060683623
+    second: ArchDemonDeath001-Sheet 1_4
+  - first:
+      213: 5291495805089406090
+    second: ArchDemonDeath001-Sheet 1_5
+  - first:
+      213: -9203521817664886592
+    second: ArchDemonDeath001-Sheet 1_6
+  - first:
+      213: 156943563294987778
+    second: ArchDemonDeath001-Sheet 1_7
+  - first:
+      213: 1922357745501485586
+    second: ArchDemonDeath001-Sheet 1_8
+  - first:
+      213: -2797621413227663449
+    second: ArchDemonDeath001-Sheet 1_9
+  - first:
+      213: 1853394032089803002
+    second: ArchDemonDeath001-Sheet 1_10
+  - first:
+      213: -2246285139637456134
+    second: ArchDemonDeath001-Sheet 1_11
+  - first:
+      213: -938127210464545085
+    second: ArchDemonDeath001-Sheet 1_12
+  - first:
+      213: -688103393718067246
+    second: ArchDemonDeath001-Sheet 1_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_0
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 48
+        width: 43
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b5d7d2a5fda8dd0800000000000000
+      internalID: -2482926666138166471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 48
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d9a08d544d9eae0800000000000000
+      internalID: -1519450002818425512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_2
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 50
+        width: 36
+        height: 48
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe1dca82a70957c0800000000000000
+      internalID: -4082223192539848963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_4
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 55
+        width: 31
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761c541e9d0361600800000000000000
+      internalID: 438591726060683623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_5
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 63
+        width: 41
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cd2d0366b2f6940800000000000000
+      internalID: 5291495805089406090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_6
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 77
+        width: 30
+        height: 29
+      alignment: 9
+      pivot: {x: 0.3655843, y: 0.5374361}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8e68f4ba5864080800000000000000
+      internalID: -9203521817664886592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_7
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 86
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2065bfbd6539d2200800000000000000
+      internalID: 156943563294987778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArchDemonDeath001-Sheet 1_3
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 88
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e3c16930c5f15b4eba23df53bd14414
+      internalID: -2160581240753574910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: adb26fcd2bf523640964ba2d6288ef04
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ArchDemonDeath001-Sheet 1_0: -2482926666138166471
+      ArchDemonDeath001-Sheet 1_1: -1519450002818425512
+      ArchDemonDeath001-Sheet 1_10: 1853394032089803002
+      ArchDemonDeath001-Sheet 1_11: -2246285139637456134
+      ArchDemonDeath001-Sheet 1_12: -938127210464545085
+      ArchDemonDeath001-Sheet 1_13: -688103393718067246
+      ArchDemonDeath001-Sheet 1_2: -4082223192539848963
+      ArchDemonDeath001-Sheet 1_3: -2160581240753574910
+      ArchDemonDeath001-Sheet 1_4: 438591726060683623
+      ArchDemonDeath001-Sheet 1_5: 5291495805089406090
+      ArchDemonDeath001-Sheet 1_6: -9203521817664886592
+      ArchDemonDeath001-Sheet 1_7: 156943563294987778
+      ArchDemonDeath001-Sheet 1_8: 1922357745501485586
+      ArchDemonDeath001-Sheet 1_9: -2797621413227663449
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

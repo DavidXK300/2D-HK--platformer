@@ -1,4 +1,5 @@
-using JetBrains.Annotations;
+ using JetBrains.Annotations;
+using System.Collections;
 using UnityEngine;
 
 
@@ -22,6 +23,13 @@ public class EnemyMovement : MonoBehaviour
 
     public bool isChasing;
 
+    Animator animator;
+
+    public SpriteRenderer spriterenderer;
+
+    public float knockback = 5f;
+    private bool isKnockedBack;
+
     enum EnemyState
     {
         Patrol,
@@ -32,8 +40,15 @@ public class EnemyMovement : MonoBehaviour
     EnemyState currentState = EnemyState.Patrol;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
+    {
+        animator = GetComponentInChildren<Animator>(true);
+    }
+
     void Start()
     {
+        player = GameObject.FindGameObjectWithTag("Player").transform;
         startingPoint = enemy.position.x;
         pointA = startingPoint + 8f;
         pointB = startingPoint - 8f;
@@ -43,6 +58,7 @@ public class EnemyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+
         enemySpeed = speed * direction;
 
 
@@ -51,7 +67,25 @@ public class EnemyMovement : MonoBehaviour
             enemySpeed = 0;
         }
 
+        if(isKnockedBack) 
+        {
+            animator.SetFloat("xVelocity", 0);
+            return;
+        }
         rb.linearVelocity = new Vector2(enemySpeed, rb.linearVelocity.y);
+        animator.SetFloat("xVelocity", Mathf.Abs(enemySpeed));
+
+        if (direction > 0)
+        {
+            spriterenderer.flipX = true;
+        }
+        else if (direction < 0)
+        {
+            spriterenderer.flipX = false;
+        }
+
+      
+      
 
 
     }
@@ -59,14 +93,19 @@ public class EnemyMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(isKnockedBack)
+        {
+           
+            return;
+        }
         Collider2D pAttacked = Physics2D.OverlapCircle(enemy.position, chaseRange, LayerMask.GetMask("Player"));
 
 
 
         if (pAttacked != null)
         {
-            Debug.Log("Player Detected");
-            if (isWall() == false)
+       
+            if (isWall() == false  && isGrounded() == true)
             {
                 currentState = EnemyState.Chase;
             }
@@ -74,6 +113,9 @@ public class EnemyMovement : MonoBehaviour
             {
                 currentState = EnemyState.Blocked;
             }
+        } else
+        {
+            currentState = EnemyState.Patrol;
         }
 
 
@@ -101,13 +143,28 @@ public class EnemyMovement : MonoBehaviour
 
 
     }
+
+    public void ApplyKnockBack(float knockbackdirection) 
+    {
+        isKnockedBack = true;
+
+        rb.linearVelocity = new Vector2(knockbackdirection * knockback, rb.linearVelocity.y);
+        StartCoroutine(KnockbackRecovery());    
+    }
+
+    IEnumerator KnockbackRecovery()
+    {
+        yield return new WaitForSeconds(0.3f);
+
+        isKnockedBack = false;
+    }
     void ChasePlayer()
     {
         Collider2D pAttacked = Physics2D.OverlapCircle(enemy.position, chaseRange, LayerMask.GetMask("Player"));
 
         if (player.position.x < enemy.position.x)
         {
-            direction = -1;
+            direction = -1; 
 
         }
         else if (player.position.x > enemy.position.x)
@@ -134,6 +191,7 @@ public class EnemyMovement : MonoBehaviour
     }
     void Patrol()
     {
+        
         if (enemy.position.x >= pointA)
         {
             direction = -1;

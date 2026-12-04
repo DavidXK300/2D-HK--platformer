@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Door
+  - PLayer
+  - Boss
   layers:
   - Default
   - TransparentFX
@@ -12,7 +15,7 @@ TagManager:
   - Water
   - UI
   - Ground
-  - Enemies
+  - Boss
   - Enemy
   - 
   - 
@@ -40,6 +43,21 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: PLayer
+    uniqueID: 4156040405
+    locked: 0
+  - name: Enemies
+    uniqueID: 4049420609
+    locked: 0
+  - name: Ground
+    uniqueID: 4085612727
+    locked: 0
+  - name: BackGro
+    uniqueID: 2114207863
+    locked: 0
+  - name: Layer 0
+    uniqueID: 1904038505
     locked: 0
   m_RenderingLayers:
   - Default

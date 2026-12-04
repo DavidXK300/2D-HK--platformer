@@ -1,12 +1,13 @@
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Animations;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class Player2 : MonoBehaviour
 {
     public HealthUI healthui;
-   public Rigidbody2D rb;
+    public Rigidbody2D rb;
     public float speed;
     public Vector2 moveInput;
     public float jumpForce;
@@ -22,26 +23,57 @@ public class Player2 : MonoBehaviour
     public bool isInvincible;
 
     private Vector2 respawnpoint;
-    public bool isDead; 
+    public bool isDead;
 
+    public SpriteRenderer spriterenderer;
+    public SpriteRenderer spriteRenderer;
+
+    Animator animator;
+
+    private bool isKnockedBack;
+
+    public bool canAttack = true;
+
+
+    private void Awake()
+    {
+
+        animator = GetComponentInChildren<Animator>(true);
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+    }
     private void Start()
     {
         playerInput = GetComponent<PlayerInput>();
         healthui.UpdateHealth(health);
 
-        respawnpoint = transform.position;
-        Debug.Log("Spawn Position" + respawnpoint);
+
 
     }
-    void FixedUpdate()    
+    void FixedUpdate()
     {
+        if (isKnockedBack)
+        {
+            return;
+        }
         // Defines the target speed based on the move input and speed variable
         float targetSpeed = moveInput.x * speed;
+                
+        if (moveInput.x > 0)
+        {
+            spriterenderer.flipX = false;
+        }
+        else if (moveInput.x < 0)
+        {
+            spriterenderer.flipX = true;
+        }
 
         // Sets the Rigidbody2D's linear velocity to the target speed while preserving the current vertical velocity
         rb.linearVelocity = new Vector2(targetSpeed, rb.linearVelocity.y);
+        animator.SetFloat("xVelocity", Mathf.Abs(targetSpeed));
+        animator.SetFloat("yVelocity", rb.linearVelocity.y);
 
     }
+
 
 
     public void OnMove(InputValue value)
@@ -50,18 +82,19 @@ public class Player2 : MonoBehaviour
         moveInput = value.Get<Vector2>();
     }
 
-    public void OnJump(InputValue value) 
+    public void OnJump(InputValue value)
     {
 
         // Checks if the jump button is pressed and the player is grounded
-        if (value.isPressed && isGrounded()) 
+        if (value.isPressed && isGrounded())
         {
             // Sets the Rigidbody2D's linear velocity to the jump force while preserving the current horizontal velocity
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             isJumping = true;
 
-        } 
-        if(!value.isPressed)
+
+        }
+        if (!value.isPressed)
         {
             isJumping = false;
         }
@@ -70,13 +103,20 @@ public class Player2 : MonoBehaviour
     public void Update()
     // Applies additional gravity to the player when jumping or falling to create a more responsive jump feel
     {
+
+        if (isKnockedBack)
+        {
+            return;
+        }
+
         if (isJumping == false && rb.linearVelocity.y > 0) {
             rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (lowJumpMultiplier - 1) * Time.deltaTime;
         }
-    if(rb.linearVelocity.y < 0)
+        if (rb.linearVelocity.y < 0)
         {
             rb.linearVelocity += Vector2.up * Physics2D.gravity.y * (fallMultiplier - 1) * Time.deltaTime;
         }
+        animator.SetBool("isJumping", !isGrounded());
     }
 
 
@@ -98,15 +138,21 @@ public class Player2 : MonoBehaviour
     }
 
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Transform attacker)
     {
-        if(isInvincible)
+        if (isInvincible)
         {
             return;
         }
+        float knockbackDirection =
+    transform.position.x > attacker.position.x ? 1f : -1f;
+        ApplyKnockback(knockbackDirection);
+        animator.SetTrigger("isHit");
         health -= damage;
         isInvincible = true;
+        StartCoroutine(HitFlash());
         healthui.UpdateHealth(health);
+
         if (health <= 0)
         {
             Die();
@@ -117,15 +163,30 @@ public class Player2 : MonoBehaviour
         }
 
 
-        
+
     }
 
     IEnumerator InvincibilityFrames()
     {
-    
-        yield return new WaitForSeconds(1f);
+        Color color = spriterenderer.color;
+        spriterenderer.color = Color.grey;
+        yield return new WaitForSeconds(2f);
         isInvincible = false;
         Debug.Log("IFrame off");
+    }
+
+    IEnumerator KnockbackRecovery()
+    {
+        yield return new WaitForSeconds(0.3f);
+        isKnockedBack = false;
+    }
+
+    public void ApplyKnockback(float knockbackdirection)
+    {
+        isKnockedBack = true;
+        rb.linearVelocity = new Vector2(knockbackdirection * 15f, rb.linearVelocity.y);
+
+        StartCoroutine(KnockbackRecovery());
     }
 
     IEnumerator RespawnDelay()
@@ -134,7 +195,7 @@ public class Player2 : MonoBehaviour
         Respawn();
     }
 
-    public void setCheckPoint(Vector2 position) 
+    public void setCheckPoint(Vector2 position)
     {
         respawnpoint = position;
     }
@@ -145,7 +206,7 @@ public class Player2 : MonoBehaviour
     }
 
 
-    public void Die() 
+    public void Die()
     {
         isDead = true;
         rb.linearVelocity = Vector2.zero;
@@ -155,13 +216,44 @@ public class Player2 : MonoBehaviour
 
     }
 
+    IEnumerator HitFlash()
+    {
+        Color originalColor = spriteRenderer.color;
+
+        while (isInvincible == true)
+        {
+            spriteRenderer.color = Color.grey;
+            yield return new WaitForSeconds(0.2f);
+
+            spriteRenderer.color = originalColor;
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        spriteRenderer.color = originalColor;
+    }
+
     public void Respawn() 
     {
+        FindAnyObjectByType<RoomManager>().RespawnPlayer(this);
+    }
+    public void ResetThings() 
+    {
         isDead = false;
-        transform.position = respawnpoint;
         health = 5;
         healthui.UpdateHealth(health);
-        playerInput.ActivateInput();
+        isInvincible = false;
+        rb.linearVelocity = new Vector2(0, 0);
+
+        StartCoroutine(RestoreInput());
+        
         Debug.Log("Player Respawned");
     }
+
+    IEnumerator RestoreInput()
+    {
+        yield return new WaitForSeconds(0.5f);
+        playerInput.ActivateInput();
+    }
+
+
 }
